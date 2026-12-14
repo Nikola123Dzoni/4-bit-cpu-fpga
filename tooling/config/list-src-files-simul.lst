@@ -1,2 +1,2 @@
-src/simulation/modules/stavka_c.v
-src/simulation/stavka_d.v
+src/simulation/modules/register.v
+src/simulation/testbench.v

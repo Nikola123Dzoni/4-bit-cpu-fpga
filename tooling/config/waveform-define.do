@@ -1,10 +1,17 @@
 onerror {resume}
 quietly WaveActivateNextPane {} 0
-add wave -noupdate /stavka_d/clk
-add wave -noupdate /stavka_d/rst_n
-add wave -noupdate /stavka_d/in
-add wave -noupdate /stavka_d/ctrl
-add wave -noupdate /stavka_d/out
+add wave -noupdate /testbench/clk
+add wave -noupdate /testbench/rst_n
+add wave -noupdate /testbench/cl
+add wave -noupdate /testbench/ld
+add wave -noupdate /testbench/inc
+add wave -noupdate /testbench/dec
+add wave -noupdate /testbench/sr
+add wave -noupdate /testbench/sl
+add wave -noupdate /testbench/ir
+add wave -noupdate /testbench/il
+add wave -noupdate /testbench/in
+add wave -noupdate /testbench/out
 TreeUpdate [SetDefaultTree]
 WaveRestoreCursors {{Cursor 1} {0 ps} 0}
 quietly wave cursor active 0
