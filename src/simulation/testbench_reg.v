@@ -1,4 +1,4 @@
-module testbench;
+module testbench_reg;
 
     parameter DATA_WIDTH = 4;
 
