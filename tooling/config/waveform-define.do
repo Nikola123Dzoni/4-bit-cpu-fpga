@@ -1,9 +1,10 @@
 onerror {resume}
 quietly WaveActivateNextPane {} 0
-add wave -noupdate /testbench_alu/oc
-add wave -noupdate /testbench_alu/a
-add wave -noupdate /testbench_alu/b
-add wave -noupdate /testbench_alu/f
+add wave -noupdate /testbench_mem/clk
+add wave -noupdate /testbench_mem/we
+add wave -noupdate /testbench_mem/addr
+add wave -noupdate /testbench_mem/data
+add wave -noupdate /testbench_mem/out
 TreeUpdate [SetDefaultTree]
 WaveRestoreCursors {{Cursor 1} {0 ps} 0}
 quietly wave cursor active 0

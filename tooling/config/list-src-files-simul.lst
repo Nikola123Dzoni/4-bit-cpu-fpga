@@ -1,2 +1,2 @@
-src/simulation/modules/alu.v
-src/simulation/testbench_alu.v
+src/simulation/modules/memory.v
+src/simulation/testbench_mem.v
