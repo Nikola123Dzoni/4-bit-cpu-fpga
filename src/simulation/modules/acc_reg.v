@@ -2,13 +2,13 @@ module acc_reg (
     input clk,
     input rst_n,
     input ld,
-    input [3:0] in,
-    output [3:0] out
+    input [7:0] in,
+    output [7:0] out
 );
     //4 bit opcode 4 bit operand
 
     register #(
-        .DATA_WIDTH(4)
+        .DATA_WIDTH(8)
     ) reg_inst (
         .clk(clk),
         .rst_n(rst_n),

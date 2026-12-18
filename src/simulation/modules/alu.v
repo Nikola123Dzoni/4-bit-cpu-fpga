@@ -1,5 +1,5 @@
 module alu #(
-    parameter DATA_WIDTH = 16 
+    parameter DATA_WIDTH = 8
 )(
     input [2:0] oc,
     input [DATA_WIDTH-1:0] a,
