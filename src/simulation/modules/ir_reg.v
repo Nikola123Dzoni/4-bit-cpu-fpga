@@ -2,13 +2,13 @@ module ir_reg (
     input clk,
     input rst_n,
     input ld,
-    input [7:0] in,
-    output [7:0] out
+    input [15:0] in,
+    output [15:0] out
 );
     //4 bit opcode 4 bit operand
 
     register #(
-        .DATA_WIDTH(8)
+        .DATA_WIDTH(16)
     ) reg_inst (
         .clk(clk),
         .rst_n(rst_n),

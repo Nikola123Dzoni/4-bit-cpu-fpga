@@ -1,6 +1,6 @@
 module memory #(
-    parameter ADDR_WIDTH = 4,
-    parameter DATA_WIDTH = 8
+    parameter ADDR_WIDTH = 8,
+    parameter DATA_WIDTH = 16
 )(
     input clk,
     input we,
