@@ -5,7 +5,7 @@ module acc_reg (
     input [7:0] in,
     output [7:0] out
 );
-    //4 bit opcode 4 bit operand
+    
 
     register #(
         .DATA_WIDTH(8)
