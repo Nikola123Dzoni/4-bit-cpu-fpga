@@ -42,6 +42,15 @@ module control_unit (
     EXECUTE  = 3'b011,
     HALT     = 3'b100;
 
+    localparam
+    ADDR_PC  = 2'b00,
+    ADDR_IR  = 2'b01,
+    ADDR_MAR = 2'b10;
+
+    localparam
+    OP_IR  = 1'b0,
+    OP_MEM = 1'b1;
+
     reg [2:0] state_reg, state_next;
 
     always @(posedge clk or negedge rst_n) begin
@@ -68,7 +77,7 @@ module control_unit (
 
         case (state_reg)
             FETCH: begin
-                addr_mx_select = 2'b00;
+                addr_mx_select = ADDR_PC;
                 //propustamo iz PC
                 ir_ld = 1;
                 pc_inc = 1;
@@ -81,29 +90,51 @@ module control_unit (
                     2'b00: begin // Immediate
                         state_next = EXECUTE;
                     end
-
                     2'b01: begin // Direct
                         state_next = EXECUTE;
                     end
-
                     2'b10: begin // Indirect
                         state_next = INDIRECT;
                     end
-
                     2'b11: begin // Implicit
                         state_next = EXECUTE;
                     end
-
                     default: state_next = FETCH;
                 endcase
             end
 
             INDIRECT: begin
-                // Decode instruction
+                addr_mx_select = ADDR_IR; // Izaberi IR
+                mar_ld = 1'b1;
+                state_next = EXECUTE;
             end
 
             EXECUTE: begin
+                state_next = FETCH;
                 // Execute instruction
+                case (mode)
+                    2'b00: begin // Immediate
+                        //izregistra odmah u alu
+                        op_mx_select = OP_IR;
+                    end
+                    2'b01: begin // Direct
+                        //u registru
+                        addr_mx_select = ADDR_IR;
+                        op_mx_select = OP_MEM;
+                    end
+                    2'b10: begin // Indirect
+                        //u maru
+                        addr_mx_select = ADDR_MAR;
+                        op_mx_select = OP_MEM;
+                    end
+                    2'b11: begin // Implicit
+                        
+                    end
+                endcase
+                //jos posle case za opcode
+
+
+                
             end
 
             HALT: begin
