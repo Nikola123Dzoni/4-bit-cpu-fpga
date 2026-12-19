@@ -27,7 +27,12 @@ module control_unit (
     output reg mem_we,
 
     //alu
-    output reg [2:0] alu_oc
+    output reg [2:0] alu_oc,
+
+    //psw
+    input [3:0] psw_out,
+    output reg psw_ld
+    
 );
 
     localparam 
@@ -59,6 +64,7 @@ module control_unit (
         acc_ld = 0;
         mem_we = 0;
         alu_oc = 3'b000;
+        psw_ld = 0;
 
         case (state_reg)
             FETCH: begin
@@ -71,6 +77,25 @@ module control_unit (
 
             DECODE: begin
                 // Decode instruction
+                case (mode)
+                    2'b00: begin // Immediate
+                        state_next = EXECUTE;
+                    end
+
+                    2'b01: begin // Direct
+                        state_next = EXECUTE;
+                    end
+
+                    2'b10: begin // Indirect
+                        state_next = INDIRECT;
+                    end
+
+                    2'b11: begin // Implicit
+                        state_next = EXECUTE;
+                    end
+
+                    default: state_next = FETCH;
+                endcase
             end
 
             INDIRECT: begin
