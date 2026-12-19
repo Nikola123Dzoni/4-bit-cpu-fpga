@@ -27,7 +27,7 @@ module control_unit (
     output reg mem_we,
 
     //alu
-    output reg [2:0] alu_oc,
+    output reg [3:0] alu_oc,
 
     //psw
     input [3:0] psw_out,
@@ -51,6 +51,30 @@ module control_unit (
     OP_IR  = 1'b0,
     OP_MEM = 1'b1;
 
+    localparam
+    IMMEDIATE = 2'b00,
+    DIRECT    = 2'b01,
+    INDIRECT_MODE = 2'b10,
+    IMPLICIT  = 2'b11;
+
+    localparam
+    ADD   = 4'b0000,
+    SUB   = 4'b0001,
+    MUL   = 4'b0010,
+    DIV   = 4'b0011,
+    NOT   = 4'b0100,
+    XOR   = 4'b0101,
+    OR    = 4'b0110,
+    AND   = 4'b0111,
+    LOAD  = 4'b1000,
+    STORE = 4'b1001,
+    JMP   = 4'b1010,
+    JZ    = 4'b1011,
+    JNZ   = 4'b1100,
+    JC    = 4'b1101,
+    NOP   = 4'b1110,
+    HLT   = 4'b1111;
+
     reg [2:0] state_reg, state_next;
 
     always @(posedge clk or negedge rst_n) begin
@@ -72,7 +96,7 @@ module control_unit (
         op_mx_select = 0;
         acc_ld = 0;
         mem_we = 0;
-        alu_oc = 3'b000;
+        alu_oc = 4'b0000;
         psw_ld = 0;
 
         case (state_reg)
@@ -85,20 +109,15 @@ module control_unit (
             end
 
             DECODE: begin
-                // Decode instruction
                 case (mode)
-                    2'b00: begin // Immediate
+                    IMMEDIATE, DIRECT, IMPLICIT: begin
                         state_next = EXECUTE;
                     end
-                    2'b01: begin // Direct
-                        state_next = EXECUTE;
-                    end
-                    2'b10: begin // Indirect
+
+                    INDIRECT_MODE: begin
                         state_next = INDIRECT;
                     end
-                    2'b11: begin // Implicit
-                        state_next = EXECUTE;
-                    end
+
                     default: state_next = FETCH;
                 endcase
             end
@@ -111,34 +130,74 @@ module control_unit (
 
             EXECUTE: begin
                 state_next = FETCH;
-                // Execute instruction
                 case (mode)
-                    2'b00: begin // Immediate
-                        //izregistra odmah u alu
+                    IMMEDIATE: begin
+                        // Operand from IR
+                        addr_mx_select = ADDR_IR;
                         op_mx_select = OP_IR;
                     end
-                    2'b01: begin // Direct
-                        //u registru
+
+                    DIRECT: begin
+                        // Memory address from IR
                         addr_mx_select = ADDR_IR;
                         op_mx_select = OP_MEM;
                     end
-                    2'b10: begin // Indirect
-                        //u maru
+
+                    INDIRECT_MODE: begin
+                        // Memory address from MAR
                         addr_mx_select = ADDR_MAR;
                         op_mx_select = OP_MEM;
                     end
-                    2'b11: begin // Implicit
-                        
+
+                    IMPLICIT: begin
+                        // No explicit operand required
                     end
                 endcase
                 //jos posle case za opcode
+                case (opcode)
+                    ADD, SUB, MUL, DIV, NOT, XOR, OR, AND: begin
+                        alu_oc = opcode;
+                        acc_ld = 1'b1;
+                        psw_ld = 1'b1;
+                    end
+                    LOAD: begin
+                        alu_oc = opcode;
+                        acc_ld = 1'b1;
+                    end
+                    STORE: begin
+                        if (mode == DIRECT || mode == INDIRECT_MODE)
+                            mem_we = 1;
+                    end
+                    JMP: begin
+                        pc_ld = 1;
+                    end
+                    JZ: begin
+                        if(psw_out[0])
+                            pc_ld = 1;
+                    end
+                    JNZ: begin
+                        if(!psw_out[0])
+                            pc_ld = 1;
+                    end
+                    JC: begin
+                        if (psw_out[2])
+                            pc_ld = 1'b1;
+                    end
 
+                    NOP: begin
+                    end
 
-                
+                    HLT: begin
+                        state_next = HALT;
+                    end
+
+                    default: begin
+                    end
+                endcase
             end
 
             HALT: begin
-                // Execute instruction
+                state_next = HALT;
             end
 
             default: state_next = FETCH;
