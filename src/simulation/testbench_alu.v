@@ -2,17 +2,18 @@ module testbench_alu;
 
     parameter DATA_WIDTH = 4;
 
-    reg [2:0] oc;
+    reg [3:0] oc;
     reg [DATA_WIDTH-1:0] a;
     reg [DATA_WIDTH-1:0] b;
     wire [DATA_WIDTH-1:0] f;
+    wire [3:0] flags;
 
     integer i,j,k;
 
     alu #(
         .DATA_WIDTH(DATA_WIDTH)
     ) alu_inst(
-        oc,a,b,f
+        oc,a,b,f,flags
     );
 
     initial begin

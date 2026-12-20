@@ -60,8 +60,8 @@ module control_unit (
     localparam
     ADD   = 4'b0000,
     SUB   = 4'b0001,
-    MUL   = 4'b0010,
-    DIV   = 4'b0011,
+    SHL   = 4'b0010,
+    SHR   = 4'b0011,
     NOT   = 4'b0100,
     XOR   = 4'b0101,
     OR    = 4'b0110,
@@ -155,7 +155,7 @@ module control_unit (
                 endcase
                 //jos posle case za opcode
                 case (opcode)
-                    ADD, SUB, MUL, DIV, NOT, XOR, OR, AND: begin
+                    ADD, SUB, SHL, SHR, NOT, XOR, OR, AND: begin
                         alu_oc = opcode;
                         acc_ld = 1'b1;
                         psw_ld = 1'b1;
@@ -172,15 +172,17 @@ module control_unit (
                         pc_ld = 1;
                     end
                     JZ: begin
-                        if(psw_out[0])
-                            pc_ld = 1;
+                        if (psw_out[3])
+                            pc_ld = 1'b1;
                     end
+
                     JNZ: begin
-                        if(!psw_out[0])
-                            pc_ld = 1;
+                        if (!psw_out[3])
+                            pc_ld = 1'b1;
                     end
+
                     JC: begin
-                        if (psw_out[2])
+                        if (psw_out[1])
                             pc_ld = 1'b1;
                     end
 
