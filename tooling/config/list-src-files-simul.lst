@@ -1,2 +1,13 @@
+src/simulation/modules/register.v
+src/simulation/modules/acc_reg.v
+src/simulation/modules/alu.v
+src/simulation/modules/control_unit.v
+src/simulation/modules/ir_reg.v
+src/simulation/modules/mar_reg.v
 src/simulation/modules/memory.v
-src/simulation/testbench_mem.v
+src/simulation/modules/mux2.v
+src/simulation/modules/mux4.v
+src/simulation/modules/pc_reg.v
+src/simulation/modules/psw_reg.v
+src/simulation/modules/cpu.v
+src/simulation/testbench_cpu.v
