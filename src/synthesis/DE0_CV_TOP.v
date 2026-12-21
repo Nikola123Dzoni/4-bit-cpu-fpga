@@ -51,15 +51,12 @@ module DE0_CV_TOP (
 
     //m41 m41_inst (SW[0], SW[1], SW[2], SW[3], ~KEY[1:0], LEDR[0]);
 
-    wire SW8_deb;
-    wire SW8_red;
-
-    
-    deb deb_inst (CLOCK_50, SW[9], SW[8], SW8_deb);
-    red red_inst (CLOCK_50, SW[9], SW8_deb, SW8_red);
-
-    reg8 reg8_inst (
-        CLOCK_50, SW[9], ~KEY[0], SW[8], SW[7:0], LEDR[7:0]
+    cpu cpu_inst (
+        .clk(CLOCK_50),
+        .rst_n(RESET_N),
+        .acc_out(LEDR[7:0])
     );
+
+    assign LEDR[9:8] = 2'b00;
     
 endmodule

@@ -1,6 +1,7 @@
 module cpu (
     input clk,
-    input rst_n
+    input rst_n,
+    output [7:0] acc_out
 );
 
     // Control signals
@@ -19,7 +20,6 @@ module cpu (
     wire [7:0] pc_out;
     wire [7:0] mar_out;
     wire [15:0] ir_out;
-    wire [7:0] acc_out;
     wire [3:0] psw_out;
 
     // Instruction fields

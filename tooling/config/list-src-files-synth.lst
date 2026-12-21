@@ -1,4 +1,13 @@
-src/synthesis/modules/reg8.v
-src/synthesis/modules/red.v
-src/synthesis/modules/deb.v
+src/synthesis/modules/acc_reg.v
+src/synthesis/modules/alu.v
+src/synthesis/modules/control_unit.v
+src/synthesis/modules/cpu.v
+src/synthesis/modules/ir_reg.v
+src/synthesis/modules/mar_reg.v
+src/synthesis/modules/memory.v
+src/synthesis/modules/mux2.v
+src/synthesis/modules/mux4.v
+src/synthesis/modules/pc_reg.v
+src/synthesis/modules/psw_reg.v
+src/synthesis/modules/register.v
 src/synthesis/DE0_CV_TOP.v
