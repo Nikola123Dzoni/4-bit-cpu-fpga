@@ -1,32 +1,27 @@
-# ══════════════════════════════════════════════════════════════
-#  FPGA-16 CPU — .gitignore
-# ══════════════════════════════════════════════════════════════
+# FPGA CPU — .gitignore
 
-# ┌─ Quartus / Intel FPGA Synthesis ───────────────────────────
+# Quartus / Intel FPGA Synthesis
 db/
 incremental_db/
 hc_output/
 output_files/
 /simulation/
-*.qpf
 *.qdf
-*.qsf
-*.sdc
+*.qws
 *.jdi
 *.pin
 *.sof
 *.pof
 *.eqn
 *.rpt
-*.htm
 *.summary
 *.smsg
 *.echo
-*.txt
 *.chg
+c5_pin_model_dump.txt
 smart.log
 
-# ┌─ ModelSim / QuestaSim Simulation ─────────────────────────
+# ModelSim / QuestaSim Simulation
 work/
 transcript
 *.wlf
@@ -35,14 +30,13 @@ transcript
 vlog_compile.log
 optimized_design/
 
-# ┌─ Icarus Verilog ──────────────────────────────────────────
+# Icarus Verilog
 *.vvp
 *.vcd
 *.lxt
 *.lxt2
 *.fst
 
-# ┌─ OS & Editor ─────────────────────────────────────────────
 # Windows
 Thumbs.db
 ehthumbs.db
@@ -66,7 +60,7 @@ $RECYCLE.BIN/
 \#*\#
 .#*
 
-# ┌─ Build artifacts ─────────────────────────────────────────
+# Build artifacts
 *.o
 *.log
 *.bak
